@@ -1,0 +1,194 @@
+*,*::before,*::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f6f4, #161615);
+  --surface: light-dark(#ffffff, #20201f);
+  --border: light-dark(#e3e3df, #33332f);
+  --text: light-dark(#1c1c1a, #ecece8);
+  --muted: light-dark(#6b6b66, #9a9a93);
+  --accent: light-dark(#2f5d50, #7fb3a1);
+  --accent-fg: light-dark(#ffffff, #10201a);
+  --ok-bg: light-dark(#eaf4ee, #1d2e25);
+  --err-bg: light-dark(#fbeaea, #3a1f1f);
+  --danger: #b42318;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, sans-serif;
+}
+
+.page { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.title { margin: 0; font-size: 1.25rem; font-weight: 650; letter-spacing: -.01em; }
+
+.signout { margin: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+
+.preview { max-width: 100%; max-height: 70vh; margin: 0 auto; border-radius: 6px; display: block; }
+
+.status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-top: 12px; }
+
+.muted { color: var(--muted); font-size: .9rem; }
+
+#next-in { font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+
+.tile { position: relative; }
+
+.corner-btn {
+  position: absolute;
+  top: 6px;
+  font: 600 16px/1 system-ui, sans-serif;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  background: rgb(0 0 0 / .6);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.corner-left { left: 6px; }
+
+.corner-right { right: 6px; }
+
+.tile:hover .corner-btn, .tile:focus-within .corner-btn { opacity: 1; }
+
+/* No hover on touch screens: keep the buttons visible. */
+@media (hover: none) { .corner-btn { opacity: 1; } }
+
+.corner-btn:hover, .corner-btn:focus-visible { background: rgb(0 0 0 / .85); }
+
+.corner-btn-danger:hover, .corner-btn-danger:focus-visible { background: var(--danger); }
+
+.thumb {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--bg);
+}
+
+.thumb:focus-visible, .thumb:hover { border-color: var(--accent); }
+
+.thumb-current { border-color: var(--accent); }
+
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.btn {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  cursor: pointer;
+}
+
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn-quiet { background: transparent; color: var(--accent); }
+
+/* A request is on its way: the button that sent it waits. */
+.htmx-request .btn, .btn.htmx-request { opacity: .6; pointer-events: none; }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+
+.field { display: grid; gap: 4px; }
+
+.field input, .field select {
+  font: inherit;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.row form { margin: 0; }
+
+/* Messages stay in view wherever the page is scrolled; an empty one takes no room. */
+#toast { position: sticky; top: 8px; z-index: 5; }
+
+#toast:empty { display: none; }
+
+.toast { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--ok-bg); animation: toast-out .4s 6s forwards; }
+
+.toast-error { background: var(--err-bg); animation: none; }
+
+/* Gone, not only invisible, so the page closes up over it. */
+@keyframes toast-out { to { opacity: 0; display: none; } }
+
+.drawing {
+  width: min(420px, calc(100vw - 32px));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.drawing::backdrop { background: rgb(0 0 0 / .45); }
+
+.drawing h2 { margin: 0 0 4px; font-size: 1.1rem; }
+
+.drawing p { margin: 0 0 14px; overflow-wrap: anywhere; }
+
+.bar { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; margin-bottom: 10px; }
+
+.bar-fill { height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
+
+.drawing-actions { margin: 14px 0 0; display: flex; justify-content: flex-end; }
+
+.dropzone {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(0 0 0 / .55);
+}
+
+.dropzone[hidden] { display: none; }
+
+.dropzone-box {
+  max-width: 480px;
+  padding: 32px 28px;
+  border: 2px dashed var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.dropzone-box p { margin: 0; }
+
+.dropzone-error .dropzone-box { border-color: var(--danger); }

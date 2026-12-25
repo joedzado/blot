@@ -1,0 +1,11 @@
+name = "blot-web"
+port = 8080
+
+# ── File Uploads ──────────────────────────────────────────────────────────────
+[uploads.files]
+# incoming and validated dirs are created automatically by cmake
+
+# ── Logging Configuration ─────────────────────────────────────────────────────
+[logging]
+enabled = true
+level = "info"  # Options: debug, info, warn, error

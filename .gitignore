@@ -1,0 +1,5 @@
+blot
+build/
+tests/perf/inputs/
+.perf/
+.blot-host

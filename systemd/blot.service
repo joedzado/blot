@@ -1,0 +1,16 @@
+[Unit]
+Description=blot photo frame
+After=remote-fs.target
+Wants=remote-fs.target
+
+[Service]
+# deploy.sh replaces this with the account that deploys.
+User=pi
+SupplementaryGroups=gpio spi
+StateDirectory=blot
+ExecStart=/usr/local/bin/blot run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

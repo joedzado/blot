@@ -1,0 +1,43 @@
+# perfgate config: the draw path of `blot`, measured on the frame's own Pi (tests/perf/pi.sh).
+build  = "tests/perf/build.sh"
+parity = "tests/perf/pi.sh parity"
+runs   = 5
+warmup = 1
+noise  = 0.05
+target = 100
+rounds = 15
+frozen = ["tests/resize_test.cpp", "tests/rotate_test.cpp", "tests/dither_test.cpp", "tests/preview_test.cpp", "tests/perf/pi.sh", "tests/perf/build.sh", "tests/perf/pixhash.cpp", "tests/perf/stages.cpp", "tests/perf/golden.txt", "tests/perf/inputs", "tests/orientation_test.cpp"]
+snapshot = ["build/blot", "build/stages", "build/pixhash"]
+
+# The work a draw costs the Pi: CPU time (user + system, all threads) and peak memory.
+[bench.cpu_portrait]
+cmd    = "tests/perf/pi.sh cost preview portrait.jpeg"
+metric = 'cpu_ms: ([0-9.]+)'
+
+[bench.cpu_landscape]
+cmd    = "tests/perf/pi.sh cost preview landscape.jpeg"
+metric = 'cpu_ms: ([0-9.]+)'
+
+[bench.mem_portrait]
+cmd    = "tests/perf/pi.sh cost preview portrait.jpeg"
+metric = 'rss_kb: ([0-9.]+)'
+
+[bench.mem_landscape]
+cmd    = "tests/perf/pi.sh cost preview landscape.jpeg"
+metric = 'rss_kb: ([0-9.]+)'
+
+[bench.cpu_thumb]
+cmd    = "tests/perf/pi.sh cost thumb portrait.jpeg"
+metric = 'cpu_ms: ([0-9.]+)'
+
+[bench.draw_portrait]
+cmd    = "tests/perf/pi.sh bench preview portrait.jpeg"
+metric = 'ms: ([0-9.]+)'
+
+[bench.draw_landscape]
+cmd    = "tests/perf/pi.sh bench preview landscape.jpeg"
+metric = 'ms: ([0-9.]+)'
+
+[bench.thumb]
+cmd    = "tests/perf/pi.sh bench thumb portrait.jpeg"
+metric = 'ms: ([0-9.]+)'
